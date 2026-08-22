@@ -240,22 +240,19 @@ h1 span {
 
 .concept-stage {
   display: grid;
-  grid-template-columns: 2.1rem 1fr;
-  gap: 1rem;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.75rem;
   align-items: start;
   margin-top: 2rem;
 }
 
 .stage-index {
-  display: grid;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  display: block;
+  padding-top: 0.35rem;
   color: var(--clay);
   font-family: var(--serif);
   font-size: 0.78rem;
+  line-height: 1;
 }
 
 .concept-stage strong,
