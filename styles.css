@@ -260,7 +260,7 @@ h1 span {
 }
 
 .concept-stage strong,
-.concept-stage span {
+.concept-stage > div > span {
   display: block;
 }
 
@@ -270,7 +270,7 @@ h1 span {
   font-weight: 600;
 }
 
-.concept-stage div span {
+.concept-stage > div > span {
   margin-top: 0.15rem;
   color: var(--ink-soft);
   font-size: 0.78rem;
