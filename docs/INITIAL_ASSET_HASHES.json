@@ -1,0 +1,54 @@
+[
+  {
+    "path": "assets/css/attribution-vergence-blog.css",
+    "sha256": "c2214e7cce772cd6cec4fcac498e84d8a67f8ce56860a25c5a83bbd1e0e3adab"
+  },
+  {
+    "path": "assets/css/attribution-vergence.css",
+    "sha256": "83ac60f8fda7d3c61def8e6e9dee6d2cc78eac41ebeb5d666987bfaa498ba551"
+  },
+  {
+    "path": "assets/css/research.css",
+    "sha256": "8d60d19cd1deda354dcbbae61e602c347b8623c355127cc02742836675385d23"
+  },
+  {
+    "path": "assets/img/notes/attribution-vergence/adversarial-source-profile.png",
+    "sha256": "57beffe2e5e67d2b0098c14094bf6ec6e9bf5177687bff154dd8af1c80d959d5"
+  },
+  {
+    "path": "assets/img/notes/attribution-vergence/grokking-phase-portrait.png",
+    "sha256": "6b41bbcc9e453fa0732ca1d1c202f364a12e2e4ee810c6aba2516e6d0770c12d"
+  },
+  {
+    "path": "assets/img/notes/attribution-vergence/grokking-trajectories.png",
+    "sha256": "c9893f20f4526ffabc1a3622a9929061832a32eebfc6bd92d061deee59bcc2e6"
+  },
+  {
+    "path": "assets/js/attribution-vergence-blog.js",
+    "sha256": "05e09e825b1f6651c2bf9c6982da515d396f9c2d6aa2b7326ddc6d9c478dfafd"
+  },
+  {
+    "path": "assets/js/attribution-vergence.js",
+    "sha256": "c37b0ccefe576964461859982816ff44df8ab09ab1acf93649170397b3f604d6"
+  },
+  {
+    "path": "assets/js/av-mathjax-setup.js",
+    "sha256": "317282e520e81e1e96d339ac5ee259289457c1f33ccdc12a25942f1cebd15fc0"
+  },
+  {
+    "path": "assets/js/vendor/mathjax-3.2.2/LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "path": "assets/js/vendor/mathjax-3.2.2/tex-svg-full.js",
+    "sha256": "a4354ff94fd868aea0cc6eaaa79a57fda0588646fc46ee3700a349ee0a11cbe6"
+  },
+  {
+    "path": "components/architecture.html",
+    "sha256": "f4ea20040cee5ac0934b52b8dacd266faa7014477fc76db4ba7c1528b123cdc6"
+  },
+  {
+    "path": "components/foundations.html",
+    "sha256": "0abdfa81f5325b3e81356b40a2d9e3e87a4a3ab321dc4c080d6bb2fb83ce4c46"
+  }
+]

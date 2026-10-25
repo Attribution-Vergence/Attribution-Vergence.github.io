@@ -1,0 +1,52 @@
+.av-blog-page .research-main { max-width:1320px; padding:0 40px; }
+.av-blog-page .site-header,.av-blog-page .site-footer { max-width:1320px; font-size:14px; }
+.av-longform .note-header { margin-left:216px; max-width:none; padding-top:50px; }
+.av-longform .note-header>* { max-width:790px; margin-left:auto; margin-right:auto; }
+.av-longform .note-header h1 { font-size:clamp(30px,3.3vw,39px); line-height:1.2; }
+.av-longform .deck { font-size:18px; }
+.av-longform .note-meta { font-size:14px; }
+.av-longform .eyebrow { font-size:14px; letter-spacing:.065em; }
+.av-longform .note-layout { grid-template-columns:180px minmax(0,1fr); gap:36px; }
+.av-longform .note-toc { font-size:14px; top:24px; }
+.av-longform .note-content { max-width:none; font-size:17px; line-height:1.75; }
+.av-longform .note-content>p,.av-longform .note-content>h2,.av-longform .note-content>h3,.av-longform .note-content>.equation { max-width:790px; margin-left:auto; margin-right:auto; }
+.av-longform .note-content p,.av-longform .references li { text-align:justify; text-justify:inter-word; hyphens:auto; }
+.av-longform .note-content>p { font-size:17px; line-height:1.75; }
+.av-longform .note-content h2 { font-size:26px; margin-top:44px; }
+.av-longform .note-content h3 { font-size:21px; }
+.av-longform .lead-summary { max-width:790px; margin:0 auto 28px; }
+.av-longform .lead-summary p { font-size:18px; line-height:1.75; }
+.av-longform .av-reading-guide,.av-longform .concept-panel,.av-longform .cite-this,.av-longform .note-content>details,.av-longform .references { max-width:790px; margin-left:auto; margin-right:auto; }
+.av-longform .equation { text-align:center; font-size:17px; }
+.av-longform mjx-container[display="true"] { text-align:center; }
+.av-reading-guide { max-width:850px; border-top:1px solid #dce2dd; border-bottom:1px solid #dce2dd; padding:17px 0; margin:25px 0 32px; font:15px/1.7 system-ui,sans-serif; color:#52635b; }
+.av-reading-guide p { margin:0; }
+.av-longform figcaption { font-size:14px; line-height:1.75; }
+.av-longform .concept-panel { max-width:790px; }
+.av-longform .references { font-size:16px; line-height:1.75; }
+.av-longform details>summary { font-size:16px; line-height:1.6; }
+.av-longform .result-table-wrap { max-width:980px; }
+.av-longform .result-table { font-size:14px; }
+.av-longform .cite-this { max-width:790px; font-size:15px; }
+.av-image-action { display:inline-block; margin:10px 0 0; padding:7px 12px; border:1px solid #baccc2; border-radius:3px; background:#fff; color:#345e4c; font:14px/1.5 system-ui,sans-serif; cursor:pointer; }
+.av-image-dialog { width:min(1240px,95vw); max-width:95vw; max-height:94vh; border:0; padding:20px; background:white; box-shadow:0 20px 80px #0004; }
+.av-image-dialog::backdrop { background:#20333fa3; }
+.av-image-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:15px; margin-bottom:16px; font:14px/1.6 system-ui,sans-serif; }
+.av-image-toolbar label { display:flex; align-items:center; gap:10px; }
+.av-image-toolbar button { border:1px solid #c2d1ca; background:#fff; color:#345e4c; padding:7px 12px; font:14px system-ui,sans-serif; cursor:pointer; }
+.av-image-viewport { overflow:auto; max-height:73vh; }
+.av-image-viewport img { display:block; height:auto; max-width:none; }
+.av-image-dialog figcaption { margin-top:14px; font:14px/1.7 system-ui,sans-serif; color:#606961; }
+.av-blog-page .local-preview-nav a { text-decoration:none; }
+@media(max-width:800px) {
+ .av-blog-page .research-main { padding:0 22px; }
+ .av-longform .note-header { margin-left:0; padding-top:36px; }
+ .av-longform .note-layout { display:block; }
+ .av-longform .note-toc { position:static; margin-bottom:30px; }
+ .av-longform .note-toc a { display:inline-block; margin-right:15px; margin-bottom:10px; }
+ .av-longform .note-content,.av-longform .note-content>p { font-size:16px; line-height:1.75; }
+ .av-longform .deck { font-size:17px; }
+ .av-longform .lead-summary p { font-size:17px; }
+ .av-image-dialog { padding:13px; }
+}
+@media print { .av-image-action,.av-image-dialog { display:none; } .av-longform .note-header { margin-left:0; } }
