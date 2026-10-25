@@ -68,13 +68,20 @@ Useful task instructions name the goal, files involved, constraints, and expecte
 
 Scientific conventions live in [docs/SCIENTIFIC_CONVENTIONS.md](docs/SCIENTIFIC_CONVENTIONS.md). Source and dependency notes are in [docs/PROVENANCE.md](docs/PROVENANCE.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Connect a private remote / 连接私有远端
+## Private repository / 私有仓库
 
-Create an **empty private repository** in your Git hosting service. Then replace the example URL below with its actual SSH or HTTPS URL:
+The shared private repository is <https://github.com/Attribution-Vergence/Attribution-Vergence.github.io>. Collaborators with access can clone it:
 
 ```sh
-git remote add origin <your-private-repository-url>
+git clone https://github.com/Attribution-Vergence/Attribution-Vergence.github.io.git attribution-vergence-site
+cd attribution-vergence-site
+node scripts/dev.cjs --open
+```
+
+The original local checkout is connected to this repository as `origin`. To push an authorized change after reviewing it:
+
+```sh
 git push -u origin main
 ```
 
-This local project has no configured remote. Before pushing, use `git status` to review the files. Keep generated output, credentials, personal materials, and complete unpublished manuscript sources out of this repository unless the authors deliberately decide to share them with its collaborators. Adding a remote or pushing does not deploy the website; no deployment workflow is included.
+Before pushing, use `git status` to review the files. Keep generated output, credentials, personal materials, and complete unpublished manuscript sources out of this repository unless the authors deliberately decide to share them with its collaborators. GitHub Pages was disabled when this project replaced the former placeholder. No deployment workflow is included; publishing the website is a separate decision.
