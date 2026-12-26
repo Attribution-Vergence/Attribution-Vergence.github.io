@@ -869,21 +869,23 @@ function draw(){
  $('#play').textContent=playing?'Ⅱ':'▶';
  $('#play').setAttribute('aria-label',playing?'Pause':'Play');
 }
-let last=0,request=0;
+let last=0,request=0,initial=true,held=false;
 function schedule(){if(!request)request=requestAnimationFrame(frame)}
 function frame(now){
  request=0;
  if(playing){
   clock+=Math.min(.1,(now-last)/1000);last=now;
-  if(clock>=finish){clock=finish-.0001;playing=false}
+  if(clock>=finish){clock=finish-.0001;playing=false;held=true}
  }
  draw();if(playing)schedule()
 }
-function stop(){playing=false;schedule()}
+function stop(manual=true){if(manual){held=true;initial=false}playing=false;schedule()}
 function jump(t){clock=Math.min(finish-.0001,t);stop()}
-function play(){
- if(clock===poster||clock>=finish-.001)clock=begin;
- playing=true;last=performance.now();parent.postMessage('av:play','*');schedule()
+function play(auto=false){
+ if(initial||clock>=finish-.001)clock=begin;
+ initial=false;held=false;playing=true;last=performance.now();
+ if(!auto)parent.postMessage('av:play','*');
+ schedule()
 }
 function toggle(){playing?stop():play()}
 buttons.forEach((b,i)=>{b.hidden=!picks[i];if(!b.hidden){b.textContent=picks[i][0];b.onclick=()=>jump(picks[i][1])}});
@@ -891,8 +893,13 @@ $('#play').onclick=toggle;$('#replay').onclick=()=>{clock=begin;turn=tilt=0;play
 $('#full').onclick=async()=>{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()};
 seek.oninput=()=>jump(begin+Number(seek.value));
 document.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}};
-document.onvisibilitychange=()=>{if(document.hidden)stop()};
-window.onmessage=e=>{if(e.source===parent&&e.data==='av:pause'&&playing)stop()};
+document.onvisibilitychange=()=>{if(document.hidden)stop(false)};
+window.onmessage=e=>{
+ if(e.source!==parent)return;
+ if(e.data==='av:pause'&&playing)stop(false);
+ if(e.data==='av:enter'&&!document.hidden&&!playing&&!held&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play(true);
+};
+if(parent!==window)parent.postMessage('av:ready','*');
 canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,turn,tilt];canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{
  if(!drag)return;

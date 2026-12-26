@@ -1,17 +1,39 @@
 const scenes = [...document.querySelectorAll('iframe.scene')];
-function pauseOthers(current) {
-  for (const frame of scenes) {
-    if (frame !== current && frame.hasAttribute('src')) frame.contentWindow?.postMessage('av:pause', '*');
-  }
+let active=null, queued=false;
+function focusScene(next) {
+  if(active===next)return;
+  active?.contentWindow?.postMessage('av:pause','*');
+  active=next;
+  active?.contentWindow?.postMessage('av:enter','*');
+}
+function update(){
+  queued=false;
+  if(document.hidden)return focusScene(null);
+  const visible=scenes.map(frame=>{
+    const {top,bottom,height}=frame.getBoundingClientRect();
+    const amount=Math.max(0,Math.min(bottom,innerHeight)-Math.max(top,0));
+    return {frame,ratio:amount/Math.max(1,Math.min(innerHeight,height)),distance:Math.abs((top+bottom-innerHeight)/2)};
+  });
+  const best=visible.filter(v=>v.ratio>=.5).sort((a,b)=>a.distance-b.distance)[0];
+  const previous=visible.find(v=>v.frame===active);
+  if(previous?.ratio>.15&&(!best||previous.distance<=best.distance+32))return;
+  focusScene(best?.frame??null);
+}
+function queueUpdate(){
+  if(!queued){queued=true;requestAnimationFrame(update)}
 }
 window.addEventListener('message', e => {
   const current = scenes.find(f => f.contentWindow === e.source);
-  if (current && e.data === 'av:play') pauseOthers(current);
+  if(!current)return;
+  if(e.data==='av:play')focusScene(current);
+  if(e.data==='av:ready'&&active===current)current.contentWindow.postMessage('av:enter','*');
 });
-const visible = new IntersectionObserver(entries => {
-  for (const e of entries) if (!e.isIntersecting) e.target.contentWindow?.postMessage('av:pause', '*');
-});
-scenes.forEach(f => visible.observe(f));
+window.addEventListener('scroll',queueUpdate,{passive:true});
+window.addEventListener('resize',queueUpdate);
+document.addEventListener('visibilitychange',update);
+const observer=new IntersectionObserver(queueUpdate,{threshold:[0,.15,.5,1]});
+scenes.forEach(f=>observer.observe(f));
+queueUpdate();
 const copy=document.getElementById('copy');
 if(copy)copy.onclick=async()=>{
   const code=document.querySelector('#citation code');
