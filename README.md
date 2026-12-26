@@ -9,7 +9,6 @@ The repository root contains the static website. Open `index.html` to preview it
 ## Editing
 
 - Edit the project page in `index.html` and the shared styles in `site.css`.
-- Edit the illustrated article outline in `blog.cjs`, then run `node blog.cjs`.
 - Edit [source/definitions.md](source/definitions.md) for the mathematical definitions. Run the following commands with Node.js 22 or newer to regenerate the page and its shared equation.
 
 ```sh
