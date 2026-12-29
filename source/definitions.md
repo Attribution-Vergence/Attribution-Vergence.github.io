@@ -34,7 +34,7 @@ $$
 \mathbb A_i[\mathbf S_i^F]_y=\sum_z\mathbf S^F_{i,y,z}.
 $$
 
-For a compatible attribution rule, this sum recovers the corresponding output attribution. With route-resolved Neuron Conductance, this follows from summing the changes of all routed inputs along the same path, with the same output gradient.
+For a compatible attribution rule, this sum recovers the corresponding output attribution (attribution preservation). With route-resolved Neuron Conductance, this follows from summing the changes of all routed inputs along the same path, with the same output gradient. Because both sides account for the same output credit, their structural complexity before and after aggregation is directly comparable.
 
 <!-- section: local | Local statistics -->
 ## Local statistics
@@ -97,7 +97,7 @@ $$
 I^{(m)}(\mathbf S^F)=\sum_{i\in\mathcal I_m} I_i(\mathbf S^F),\qquad\omega_i^{(m)}=\frac{I_i(\mathbf S^F)}{I^{(m)}(\mathbf S^F)}.
 $$
 
-The first quantity sums local output importance. The second normalizes it to obtain the weights for the three complexity statistics. This is the `post_l1` convention.
+The first quantity sums local output importance. The second normalizes it to obtain the weights for the three complexity statistics. This post-aggregation attribution-mass weighting suppresses low-mass nodes that are more sensitive to attribution estimation error.
 
 ### Pre-aggregation local complexity
 
@@ -141,8 +141,8 @@ $$
 
 ### Interpreting the measurement
 
-A positive value indicates lower effective dimensionality after aggregation. A negative value indicates higher effective dimensionality. To understand a difference between two observations, inspect both complexity terms.
+A positive value indicates lower effective dimensionality after aggregation; for non-negative attributions, Attribution Vergence lies in $[0, \log_2 K]$ for $K$ routes and equals a conditional Rényi-2 entropy reduction. Negative values arise only from signed cancellation across routes, where both directions remain bounded within $[\min\{0, 1-\log_2 d\}, \log_2(Kd)]$ for $d$ output coordinates. To understand a difference between two observations, inspect both complexity terms.
 
-Multiplying every attribution by the same nonzero constant preserves the three complexity statistics and scales importance by the magnitude of that constant. Comparisons of importance therefore require a common objective scale, reference, path and site selection.
+Because our formalization guarantees attribution preservation together with invariances to attribution scaling, inactive-coordinate padding, and matched coordinate duplication, the log effective-dimensionality difference remains comparable across modules and architectures. By contrast, multiplying every attribution by a nonzero constant scales importance by the magnitude of that constant; comparisons of importance therefore require a common objective scale, reference, path and site selection.
 
 *Local complexity describes attribution organization. Module output importance measures magnitude. Neither quantity alone establishes a causal effect on behavior.*
